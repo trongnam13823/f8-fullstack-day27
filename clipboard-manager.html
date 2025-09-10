@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Clipboard Manager</title>
+    <style>
+      body {
+        font-family: sans-serif;
+        padding: 20px;
+      }
+      textarea {
+        width: 100%;
+        height: 100px;
+        margin: 10px 0;
+      }
+      button {
+        margin-right: 10px;
+        padding: 6px 12px;
+      }
+      .section {
+        margin-bottom: 20px;
+      }
+    </style>
+  </head>
+  <body>
+    <h2>Clipboard Manager</h2>
+
+    <div class="section">
+      <h3>Copy to Clipboard</h3>
+      <textarea
+        id="copyText"
+        placeholder="Nhập nội dung cần copy..."
+      ></textarea>
+      <button id="copyBtn">Copy</button>
+    </div>
+
+    <div class="section">
+      <h3>Paste from Clipboard</h3>
+      <button id="pasteBtn">Paste</button>
+      <textarea
+        id="pasteText"
+        placeholder="Nội dung paste sẽ hiển thị ở đây..."
+      ></textarea>
+    </div>
+
+    <script>
+      const copyBtn = document.getElementById("copyBtn");
+      const pasteBtn = document.getElementById("pasteBtn");
+      const copyText = document.getElementById("copyText");
+      const pasteText = document.getElementById("pasteText");
+
+      // Copy text vào Clipboard
+      copyBtn.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(copyText.value);
+          alert("Đã copy vào clipboard!");
+        } catch (err) {
+          alert("Copy thất bại: " + err);
+        }
+      });
+
+      // Paste text từ Clipboard
+      pasteBtn.addEventListener("click", async () => {
+        try {
+          const text = await navigator.clipboard.readText();
+          pasteText.value = text;
+        } catch (err) {
+          alert("Paste thất bại: " + err);
+        }
+      });
+    </script>
+  </body>
+</html>

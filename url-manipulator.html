@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <title>URL Manipulation Tool</title>
+    <style>
+      body {
+        font-family: sans-serif;
+        padding: 20px;
+      }
+      label {
+        display: block;
+        margin: 10px 0;
+      }
+      input,
+      select {
+        padding: 4px;
+        width: 300px;
+      }
+      .controls {
+        margin-top: 15px;
+      }
+      button {
+        margin-right: 10px;
+        padding: 6px 12px;
+      }
+      #preview {
+        margin-top: 15px;
+        font-weight: bold;
+      }
+    </style>
+  </head>
+  <body>
+    <h2>URL Manipulation Tool</h2>
+    <form id="urlForm" onsubmit="return false;">
+      <label
+        >Protocol
+        <select id="protocol">
+          <option value="http" selected>http</option>
+          <option value="https">https</option>
+        </select>
+      </label>
+      <label>
+        <span>Hostname</span>
+        <input
+          id="hostname"
+          type="text"
+          placeholder="google.com"
+          value="google.com"
+        />
+      </label>
+      <label>
+        <span>Port</span>
+        <input id="port" type="number" placeholder="3000" />
+      </label>
+      <label>
+        <span>Path</span>
+        <input id="path" type="text" placeholder="/products/detail" />
+      </label>
+      <label>
+        <span>Search / Query</span>
+        <input id="search" type="text" placeholder="?id=123&name=abc" />
+      </label>
+      <label>
+        <span>Hash</span>
+        <input id="hash" type="text" placeholder="#section1" />
+      </label>
+
+      <div class="controls">
+        <button type="button" id="navigate">Navigate (assign)</button>
+        <button type="button" id="replace">Replace (replace)</button>
+        <button type="button" id="reload">Reload</button>
+      </div>
+    </form>
+
+    <p><span>Preview:</span> <span id="preview"></span></p>
+
+    <script>
+      const protocol = document.getElementById("protocol");
+      const hostname = document.getElementById("hostname");
+      const port = document.getElementById("port");
+      const path = document.getElementById("path");
+      const search = document.getElementById("search");
+      const hash = document.getElementById("hash");
+      const preview = document.getElementById("preview");
+
+      function buildUrl() {
+        return `${protocol.value}://${hostname.value}:${port.value}${path.value}${search.value}${hash.value}`;
+      }
+
+      function updatePreview() {
+        preview.textContent = buildUrl();
+      }
+
+      [protocol, hostname, port, path, search, hash].forEach((el) =>
+        el.addEventListener("input", updatePreview)
+      );
+
+      updatePreview();
+
+      document.getElementById("navigate").addEventListener("click", () => {
+        location.assign(preview.textContent);
+      });
+      document.getElementById("replace").addEventListener("click", () => {
+        location.replace(preview.textContent);
+      });
+      document.getElementById("reload").addEventListener("click", () => {
+        location.reload();
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Location Inspector</title>
+    <style>
+      body {
+        font-family: sans-serif;
+        padding: 20px;
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+        max-width: 900px;
+      }
+      td,
+      th {
+        border: 1px solid #ddd;
+        padding: 8px;
+      }
+      th {
+        background: #f3f4f6;
+        text-align: left;
+      }
+      .prop {
+        width: 30%;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Location Properties Inspector</h1>
+    <p>Hiển thị các thuộc tính của <code>window.location</code></p>
+    <table id="locTable" aria-live="polite">
+      <thead>
+        <tr>
+          <th class="prop">Property</th>
+          <th>Current Value</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+
+    <script>
+      const props = [
+        "href",
+        "protocol",
+        "hostname",
+        "port",
+        "pathname",
+        "search",
+        "hash",
+        "origin",
+      ];
+
+      function renderLocation() {
+        const tbody = document.querySelector("#locTable tbody");
+        tbody.innerHTML = props
+          .map(
+            (name) => `
+                <tr>
+                <td>${name}</td>
+                <td>${window.location[name]}</td>
+                </tr>
+            `
+          )
+          .join("");
+      }
+
+      renderLocation();
+    </script>
+  </body>
+</html>

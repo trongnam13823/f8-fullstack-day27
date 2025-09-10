@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Camera Capture App</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        padding: 20px;
+      }
+      video,
+      canvas,
+      img {
+        display: block;
+        margin: 10px 0;
+        max-width: 100%;
+        border: 1px solid #ccc;
+      }
+      button {
+        margin-right: 10px;
+        margin-top: 5px;
+        padding: 8px 12px;
+        cursor: pointer;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>📷 Camera Capture App</h1>
+
+    <!-- Video stream -->
+    <video id="video" autoplay playsinline></video>
+
+    <!-- Buttons -->
+    <div>
+      <button id="startBtn">Start Camera</button>
+      <button id="stopBtn">Stop Camera</button>
+      <button id="captureBtn">Take Photo</button>
+      <button id="downloadBtn">Download Photo</button>
+    </div>
+
+    <!-- Canvas (ẩn, để capture frame) -->
+    <canvas id="canvas" style="display: none"></canvas>
+
+    <!-- Ảnh chụp -->
+    <h3>Ảnh đã chụp:</h3>
+    <img id="photo" alt="Your photo will appear here" />
+
+    <script>
+      const video = document.getElementById("video");
+      const canvas = document.getElementById("canvas");
+      const photo = document.getElementById("photo");
+
+      let stream = null;
+
+      // Start camera
+      document
+        .getElementById("startBtn")
+        .addEventListener("click", async () => {
+          try {
+            stream = await navigator.mediaDevices.getUserMedia({ video: true });
+            video.srcObject = stream;
+          } catch (err) {
+            alert("Không thể truy cập camera: " + err.message);
+          }
+        });
+
+      // Stop camera
+      document.getElementById("stopBtn").addEventListener("click", () => {
+        if (stream) {
+          stream.getTracks().forEach((track) => track.stop());
+          video.srcObject = null;
+        }
+      });
+
+      // Take photo
+      document.getElementById("captureBtn").addEventListener("click", () => {
+        if (!stream) {
+          alert("Bạn cần bật camera trước!");
+          return;
+        }
+        const ctx = canvas.getContext("2d");
+        canvas.width = video.videoWidth;
+        canvas.height = video.videoHeight;
+        ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+        photo.src = canvas.toDataURL("image/png");
+      });
+
+      // Download photo
+      document.getElementById("downloadBtn").addEventListener("click", () => {
+        if (!photo.src) {
+          alert("Chưa có ảnh để tải!");
+          return;
+        }
+        const link = document.createElement("a");
+        link.download = "photo.png";
+        link.href = photo.src;
+        link.click();
+      });
+    </script>
+  </body>
+</html>
